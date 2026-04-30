@@ -1,0 +1,35 @@
+name: 'Entropy Key Scanner'
+description: 'Entropy Key Scanner - High-performance secret and vulnerability scanner powered by a Go & C hybrid engine.'
+author: 'DevCybSec (Edgar [Homz] Macias)'
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+# Inputs define the parameters the user can configure in their workflow
+inputs:
+  path:
+    description: 'The directory path to scan for secrets and vulnerabilities.'
+    required: false
+    default: '.'
+  workers:
+    description: 'Number of parallel workers to use for scanning.'
+    required: false
+    default: '4'
+  language:
+    description: 'Language for scan logs and reports (en, es).'
+    required: false
+    default: 'en'
+  fail-on-findings:
+    description: 'Whether the action should fail the build if findings are detected.'
+    required: false
+    default: 'true'
+
+# Outputs allow subsequent steps in the workflow to use scan data
+outputs:
+  total-findings:
+    description: 'The total number of detected vulnerabilities or secrets.'
+
+# Technical execution configuration
+runs:
+  using: 'node20'
+  main: 'dist/index.js'

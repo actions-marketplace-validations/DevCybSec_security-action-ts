@@ -1,0 +1,9 @@
+# Dependencias
+node_modules/
+
+# Logs y temporales
+npm-debug.log*
+.DS_Store
+
+# Compilación de TS (si usas tsc para pruebas)
+*.tsbuildinfo
